@@ -1,0 +1,22 @@
+import pytest
+from backend import create_app
+
+
+@pytest.fixture()
+def app(tmp_path):
+    db_file = tmp_path / "test_prelex.db"
+    upload_dir = tmp_path / "uploads"
+    app = create_app(
+        {
+            "TESTING": True,
+            "DATABASE_PATH": str(db_file),
+            "UPLOAD_FOLDER": str(upload_dir),
+            "SECRET_KEY": "test-secret-key",
+        }
+    )
+    yield app
+
+
+@pytest.fixture()
+def client(app):
+    return app.test_client()
